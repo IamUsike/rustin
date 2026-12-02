@@ -77,6 +77,8 @@ async fn handle_socket(mut socket: WebSocket, who: SocketAddr) {
             return;
         };
 
+        //only echo text and binary cos rest of em get auto replies from
+        //tungstenite
         if process_message(&msg).is_break() {
             continue;
         }
